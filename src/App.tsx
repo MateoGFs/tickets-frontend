@@ -1,8 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import AppLayout from './components/AppLayout';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
+import TicketsPage from './pages/TicketsPage';
 
 export default function App() {
   return (
@@ -12,30 +14,28 @@ export default function App() {
           {/* Ruta pública */}
           <Route path="/login" element={<LoginPage />} />
 
-          {/* Rutas protegidas (cualquier usuario autenticado) */}
+          {/* Rutas protegidas — comparten el layout con sidebar */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/tickets"   element={<TicketsPage />} />
+              {/* Próximas rutas se agregan aquí */}
+            </Route>
           </Route>
 
-          {/* Ejemplo de ruta solo para ADMIN */}
-          {/* <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
-            <Route path="/admin" element={<AdminPage />} />
-          </Route> */}
-
-          {/* Ruta de acceso denegado */}
+          {/* Acceso denegado */}
           <Route
             path="/unauthorized"
             element={
               <div style={{ padding: '2rem', color: '#f0f0f0', fontFamily: 'monospace' }}>
                 <h1>403 — Sin acceso</h1>
-                <p>No tienes permisos para ver esta página.</p>
-                <a href="/dashboard" style={{ color: '#f59e0b' }}>← Volver al dashboard</a>
+                <a href="/tickets" style={{ color: '#f59e0b' }}>← Volver</a>
               </div>
             }
           />
 
-          {/* Redirigir raíz al dashboard */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          {/* Raíz → tickets */}
+          <Route path="/" element={<Navigate to="/tickets" replace />} />
 
           {/* 404 */}
           <Route
@@ -43,7 +43,7 @@ export default function App() {
             element={
               <div style={{ padding: '2rem', color: '#f0f0f0', fontFamily: 'monospace' }}>
                 <h1>404 — Página no encontrada</h1>
-                <a href="/dashboard" style={{ color: '#f59e0b' }}>← Volver al dashboard</a>
+                <a href="/tickets" style={{ color: '#f59e0b' }}>← Volver a tickets</a>
               </div>
             }
           />

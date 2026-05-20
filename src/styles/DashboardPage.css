@@ -3,145 +3,21 @@
 :root {
   --bg: #0e0f11;
   --surface: #16181c;
+  --surface2: #1c1f25;
   --border: #2a2d34;
   --accent: #f59e0b;
   --text-primary: #f0f0f0;
   --text-secondary: #7a7f8e;
-  --sidebar-w: 220px;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.dash-root { display: flex; flex-direction: column; gap: 1.75rem; }
 
-body {
-  background: var(--bg);
-  color: var(--text-primary);
-  font-family: 'DM Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── Layout ───────────────────────────────────── */
-.dash-root {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* ── Sidebar ──────────────────────────────────── */
-.dash-sidebar {
-  width: var(--sidebar-w);
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 1rem;
-  gap: 2rem;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-}
-
-.dash-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1rem;
-  padding: 0 0.5rem;
-}
-
-.dash-brand-icon {
-  color: var(--accent);
-  font-size: 1.3rem;
-}
-
-.dash-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
-}
-
-.dash-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 7px;
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background 0.15s, color 0.15s;
-}
-
-.dash-nav-item:hover {
-  background: rgba(255,255,255,0.04);
-  color: var(--text-primary);
-}
-
-.dash-nav-item.active {
-  background: rgba(245,158,11,0.1);
-  color: var(--accent);
-}
-
-.nav-icon {
-  font-size: 0.75rem;
-  opacity: 0.8;
-}
-
-.dash-logout-btn {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 0.6rem 0.75rem;
-  color: var(--text-secondary);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.dash-logout-btn:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-}
-
-/* ── Main ─────────────────────────────────────── */
-.dash-main {
-  margin-left: var(--sidebar-w);
-  flex: 1;
-  padding: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-/* Header */
-.dash-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.dash-header h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.dash-header p {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-}
+.dash-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.dash-header h1 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+.dash-header p  { color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.25rem; }
 
 .dash-role-badge {
-  background: rgba(var(--badge-color), 0.1);
-  border: 1px solid color-mix(in srgb, var(--badge-color) 30%, transparent);
+  border: 1px solid var(--badge-color);
   color: var(--badge-color);
   padding: 0.35rem 0.8rem;
   border-radius: 100px;
@@ -150,98 +26,22 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  /* fallback for color-mix */
-  border-color: var(--badge-color);
-  border-color: rgba(127,127,127,0.3);
+  opacity: 0.9;
 }
 
-/* Cards */
-.dash-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
+.dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.dash-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.card-icon { font-size: 1.5rem; color: var(--accent); opacity: 0.5; }
+.card-value { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+.card-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.15rem; }
 
-.dash-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.card-icon {
-  font-size: 1.5rem;
-  color: var(--accent);
-  opacity: 0.6;
-}
-
-.card-value {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.card-label {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  margin-top: 0.15rem;
-}
-
-/* Session card */
-.dash-session-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.5rem;
-}
-
-.dash-session-card h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.session-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.session-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.session-label {
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
-
-.session-item code {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.83rem;
-  color: var(--text-primary);
-  background: rgba(255,255,255,0.04);
-  border-radius: 4px;
-  padding: 0.2rem 0.5rem;
-}
-
-.token-preview {
-  word-break: break-all;
-  color: var(--accent) !important;
-  opacity: 0.7;
-}
+.dash-session-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+.dash-session-card h2 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
+.session-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.session-item { display: flex; flex-direction: column; gap: 0.3rem; }
+.session-label { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.07em; }
+.session-item code { font-family: 'DM Mono', monospace; font-size: 0.83rem; color: var(--text-primary); background: rgba(255,255,255,0.04); border-radius: 4px; padding: 0.2rem 0.5rem; }
+.token-preview { word-break: break-all; color: var(--accent) !important; opacity: 0.7; }
 
 @media (max-width: 900px) {
   .dash-cards { grid-template-columns: 1fr; }
